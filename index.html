@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>MozVendas.com</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+
+.footer {
+  background: #333;
+  color: #fff;
+  padding: 25px 5%;
+  font-size: 0.9rem;
+}
+.footer a { color: #ff4500; text-decoration: none; }
+.footer a:hover { color: #fff; }
+.footer i { margin-right: 6px; }
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px;
+}
+.footer-section { flex: 1 1 250px; }
+.footer-section h4 { margin-bottom: 10px; color: #ff4500; font-size: 1.1rem; }
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  border-top: 1px solid #555;
+  padding-top: 12px;
+  font-size: 0.85rem;
+}
+@media(max-width:768px){
+  .footer-container { flex-direction: column; gap: 15px; }
+}
+
+/* 🔹 Header principal */
+header {
+  background: #fff;
+  color: #ff4500;
+  padding: 8px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+nav a:hover {
+  background: #ff8c00;
+  color: #fff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;background:#f4f4f6;color:#333;line-height:1.5;}
+a{text-decoration:none;color:inherit;}
+h2.section-title{margin:20px 5%;font-size:1.4rem;color:rgb(10, 10, 241);font-weight:500;}
+
+/* HEADER */
+header{background:white;color:orange;padding:8px 15px;position:sticky;top:0;z-index:1000;
+  box-shadow:0 2px 8px rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center;}
+header h1{font-size:1.5rem;margin-bottom:6px; color: blue;}
+.menu-btn{position:absolute;left:20px;top:10px;font-size:2rem;cursor:pointer;display:none;}
+
+/* NAV */
+nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:15px; padding:0; margin:0; width:100%; justify-content:center;}
+nav li { position:relative; }
+nav a { display:block; padding:6px 10px; color:blue; font-weight:600; border-radius:6px; transition:.3s; }
+nav a:hover { background:orangered;
+padding: 2px;
+}
+
+.subcategorias {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  color: #ff4500;
+  min-width: 140px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  flex-direction: column;
+  z-index: 1000;
+}
+
+li:hover > .subcategorias {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Para dispositivos móveis, quando clicado */
+li.open > .subcategorias {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.subcategorias button {display:block;width:100%;padding:6px 12px;border:none;background:none;text-align:left;cursor:pointer;transition:.3s;}
+.subcategorias button:hover { background:#ff4500; color:#fff; }
+li:hover > .subcategorias { display:flex; }
+
+/* PESQUISA */
+.pesquisa-wrap{position:relative;width:70%;max-width:250px;margin:8px auto;
+margin-top: -10px;
+}
+#pesquisa{width:100%;padding:5px 28px 5px 10px;border-radius:18px;border:1px solid #ccc;font-size:1rem;}
+.pesquisa-wrap::after{content:"🔍";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:1.1rem;pointer-events:none;}
+
+/* BANNER */
+.banner{position:relative;height:280px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;}
+.banner img{position:absolute;width:100%;height:100%;object-fit:cover;transition:opacity 1s;}
+.banner-text{position:relative;z-index:1;font-size:1.8rem;font-weight:500;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.6);}
+
+/* CARROSSEL */
+.carousel{position:relative;margin:0 5% 25px;overflow:hidden;}
+.carousel-track{display:flex;gap:15px;overflow-x:auto;scroll-behavior:smooth;padding-bottom:10px;}
+.carousel-track::-webkit-scrollbar{height:3px;}
+.carousel-track::-webkit-scrollbar-thumb{background:rgb(144, 144, 170);border-radius:1px;}
+
+
+/* PRODUTO CARD */
+.produto{background:transparent;border-radius:0px;flex:0 0 150px;padding:0px;cursor:pointer;transition:.3s;box-shadow:0 2px 6px rgba(0,0,0,.1);text-align:center;position:relative;}
+.produto img{width:100%;height:230px;object-fit:contain;border-radius:0px;transition:transform .3s;}
+.produto img:hover{transform:scale(1.1);}
+.produto p{margin:6px 0;}
+.preco{color:#ff4500;font-weight:500;font-size:1rem;}
+.carrinho{position:absolute;top:6px;right:6px;font-size:18px;color:#ff4500;cursor:pointer;transition:.3s;}
+.carrinho.ativo{color:#e60073;transform:scale(1.2);}
+
+/* MODAL */
+#modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);justify-content:center;align-items:center;z-index:1000;}
+#modal-content{background:#fff;padding:20px;border-radius:10px;max-width:90vw;max-height:90vh;text-align:center;position:relative;overflow-y:auto;}
+.close-btn{position:absolute;top:10px;right:12px;font-size:24px;cursor:pointer;font-weight:bold; color: ;}
+.imagem-principal img{max-width:100%;max-height:250px;object-fit:contain;border-radius:8px;transition:transform .3s;}
+.imagem-principal img.zoomed{transform:scale(2.5);}
+.thumbnails{display:flex;justify-content:center;gap:8px;margin:12px 0;flex-wrap:wrap;}
+.thumbnails img{width:50px;height:50px;object-fit:cover;cursor:pointer;border:2px solid transparent;border-radius:6px;transition:.3s;}
+.thumbnails img.active{border-color:#ff4500;}
+.descricao{text-align:left;margin-top:12px;}
+.descricao h3{margin:6px 0;font-size:14px;border-bottom:1px solid #eee;}
+#modal-whats{display:inline-block;margin-top:10px;background:#25D366;color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;}
+
+/* CARRINHO */
+#carrinho-btn{position:fixed;right:20px;bottom:20px;background:#ff4500;color:#fff;padding:12px 18px;border:none;border-radius:50px;cursor:pointer;box-shadow:0 4px 8px rgba(0,0,0,.3);z-index:1000;}
+#carrinho-btn span{background:#fff;color:#ff4500;font-weight:700;padding:2px 6px;border-radius:50%;margin-left:5px;font-size:0.9rem;}
+#carrinho{position:fixed;right:20px;bottom:70px;width:280px;background:#fff;border-radius:12px;padding:10px;box-shadow:0 4px 12px rgba(0,0,0,.2);max-height:400px;overflow-y:auto;display:none;}
+#carrinho h3{margin-bottom:8px;}
+.item-carrinho{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.item-carrinho button{background:#ff4500;color:#fff;border:none;padding:2px 6px;border-radius:4px;cursor:pointer;font-size:14px;}
+#total{font-weight:700;margin-top:6px;text-align:right;color:#ff4500;}
+#finalizar{margin-top:8px;width:100%;padding:8px 0;background:#25D366;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;}
+
+.carrinho{
+  width: 25px;
+}
+
+.icon{
+  width: 25px;
+}
+/* Todos os produtos */
+
+#todos-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Ajusta automaticamente */
+  gap: 15px;
+  margin: 10px 5%;
+}
+
+#todos-produtos .card {
+  width: 100%;
+  height: 150px; /* Dimensão menor que “Mais Comprados” se quiser */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 1px;
+  box-sizing: border-box;
+}
+
+.log{
+
+  width: 120px;
+  height: 40px;
+  margin-top: -8px;
+}
+
+
+
+
+/* RESPONSIVO */
+
+@media(max-width:768px){
+  .menu-btn {
+    display: block;
+    z-index: 1100;
+  }
+
+  nav ul {
+    display: none;             /* escondido por padrão */
+    flex-direction: row;       /* linha principal */
+    flex-wrap: wrap;           /* permite várias linhas */
+    justify-content: center;   /* centraliza os itens */
+    max-height: 70vh;          /* altura máxima do menu */
+    overflow-y: auto;          /* rolagem interna */
+    background: #ff4500;
+    padding: 15px;
+    border-radius: 12px;
+    position: fixed;
+    top: 70px;                 /* ajuste conforme cabeçalho */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;                /* largura menor que a tela */
+    max-width: 400px;          /* limite para tablets */
+    z-index: 1000;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+  }
+
+  nav ul.open {
+    display: flex;
+  }
+
+  nav ul li {
+    flex: 1 1 45%;             /* cada categoria ocupa ~45% da largura */
+    margin: 5px;               /* espaçamento entre categorias */
+    min-width: 120px;          /* largura mínima para caber bem */
+  }
+
+  .subcategorias {
+    display: none;
+    flex-wrap: wrap;
+    gap: 5px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 5px;
+    margin-top: 5px;
+  }
+
+  li.open > .subcategorias {
+    display: flex;
+  }
+
+  .subcategorias button {
+    width: 48%;
+    color: #ff4500;
+    margin-bottom: 5px;
+  }
+}
+/* ====== TODOS OS PRODUTOS (estilo AliExpress) ====== */
+#todos-produtos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* sempre 2 no celular */
+  gap: 12px;
+  margin: 10px 5%;
+}
+
+/* 4 no tablet/desktop */
+@media (min-width: 768px) {
+  #todos-produtos {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* 6 em monitores grandes */
+@media (min-width: 1200px) {
+  #todos-produtos {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* Card */
+#todos-produtos .produto {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  padding: 2px;
+  cursor: pointer;
+  transition: transform .2s;
+  text-align: left;
+}
+
+#todos-produtos .produto:hover {
+  transform: translateY(-4px);
+}
+
+/* Imagem sempre quadrada */
+#todos-produtos .produto img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* Nome do produto */
+#todos-produtos .produto p {
+  margin: 4px 0;
+  font-size: 0.75rem;
+  line-height: 1.3em;
+  height: 1.0em; /* força até 2 linhas */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif ;
+}
+
+/* Preço destacado */
+#todos-produtos .produto .preco {
+  color: #ff4500;
+  font-weight: 500;
+  font-size: 0.80rem;
+}
+
+/* ============================
+   Ajustes Novidades & Mais
+   ============================ */
+#novidades .produto img, 
+#mais .produto img {
+  height: 100px;   /* imagens menores */
+  object-fit: contain;
+}
+
+#novidades .produto p, 
+#mais .produto p {
+  font-size: 0.50rem;   /* títulos compactos */
+
+  margin: 1px 0;
+
+  color:  rgb(54, 54, 199);
+}
+
+#novidades .produto .preco, 
+#mais .produto .preco {
+  font-size: 0.85rem;   /* preço menor */
+  color: #ff4500;
+  font-weight: 500;
+ 
+}
+#section-title{
+  color: blue;
+}
+
+.banner {
+  position: relative;
+  width: 100%;
+  height: clamp(180px, 40vw, 320px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #f4f4f4; /* fundo neutro */
+  border-radius: 8px;
+}
+
+.banner-fade {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 1;
+  transition: opacity 0.8s ease-in-out, transform 5s ease-in-out; /* fade rápido + zoom lento */
+  transform: scale(1);
+}
+
+.banner-text {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(1rem, 4vw, 1.8rem);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 3px 10px rgba(0,0,0,.6);
+  transition: opacity 0.8s ease-in-out;
+  padding: 0 10px;
+}
+
+
+
+</style>
+</head>
+<body>
+
+    <!-- 🔹 Barra de contacto -->
+<div class="top-bar">
+  <a href="https://wa.me/258865992436" target="_blank">
+    <img src="icons/sapp.png" alt="WhatsApp" class="icon">
+  </a>
+  <span> +258 865992436</span>
+
+  <a href="tel:865992436">
+    <img src="icons/icons8-telefone-64.png" alt="Telefone" class="icon">
+  </a>
+</div>
+
+<!-- 🔹 Header principal -->
+<header>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="menu-btn" id="menu-btn">☰</div>
+    <h1><img class="log" src="Bannrs/logo p.jpg" alt=""></h1>
+  </div>
+  <div class="pesquisa-wrap">
+    <input type="text" id="pesquisa" placeholder="Pesquisar produtos...">
+  </div>
+  <nav>
+    <ul id="menu-categorias-ul"></ul>
+  </nav>
+</header>
+<div class="banner" id="banner">
+  <div class="banner-fade" id="banner-fade"></div>
+  <div class="banner-text" id="banner-text">Promoções Especiais</div>
+</div>
+<h2 class="section-title">✨ Novidades</h2>
+<div class="carousel">
+ 
+  <div class="carousel-track" id="novidades"></div>
+  
+</div>
+
+<h2 class="section-title">🔥 Mais Comprados</h2>
+<div class="carousel">
+  
+  <div class="carousel-track" id="mais"></div>
+  
+</div>
+
+<h2 class="section-title">📦 Todos os Produtos</h2>
+<div id="todos-produtos"></div>
+
+<!-- MODAL PRODUTO -->
+<div id="modal">
+  <div id="modal-content">
+    <span class="close-btn">&times;</span>
+    <div class="imagem-principal">
+      <img id="modal-img" src="" alt="">
+    </div>
+    <div class="thumbnails" id="thumbnails"></div>
+    <div class="descricao" id="descricao"></div>
+    <a id="modal-whats" href="#" target="_blank">  💬 WhatsApp</a>
+    <button id="add-carrinho" style="margin-top:10px;background:#ff4500;color:#fff;padding:8px 12px;border:none;border-radius:8px;cursor:pointer;">Adicionar ao Carrinho</button>
+  </div>
+</div>
+
+<!-- CARRINHO -->
+<button id="carrinho-btn"> <img class="carrinho" src="f/carrinho.png" alt="">  Carrinho <span id="contador-carrinho">0</span></button>
+<div id="carrinho">
+  <h3>Carrinho</h3>
+  <div id="itens-carrinho"></div>
+  <div id="total">Total: 0 MT</div>
+  <button id="finalizar">Finalizar Compra</button>
+</div>
+
+<footer class="footer">
+    <div class="footer-container">
+      <!-- Contato + Pagamentos -->
+      <div class="footer-section">
+        <h4>Contato & Pagamentos</h4>
+        <p>WhatsApp: +258 865992436</p>
+        <p>E-mail: mozvendas@.com</p>
+        <p>Endereço: Nampula, Moçambique</p>
+        <p>Movitel: +258 857567671</p>
+        <p>Vodacom: +258 865992436</p>
+      </div>
+  
+      <!-- Informações Legais + Como Funciona -->
+      <div class="footer-section">
+        <h4>Informações</h4>
+        <p><a href="#">Política de Privacidade</a></p>
+        <p><a href="#">Termos e Condições</a></p>
+        <p><a href="#">Instruções de Compra</a></p>
+        <p><a href="#">Como Funciona</a></p>
+        <p><a href="#">Reembolso / Troca</a></p>
+      </div>
+  
+      <!-- Redes Sociais + Autor -->
+      <div class="footer-section">
+        <h4>Redes Sociais</h4>
+        <p><a href="#"><i class="fab fa-facebook-f"></i> Facebook</a></p>
+        <p><a href="#"><i class="fab fa-instagram"></i> Instagram</a></p>
+        <p><a href="#"><i class="fab fa-tiktok"></i> TikTok</a></p>
+        <h4>Autor</h4>
+        <p>Desenvolvido por Ezequiel Airinho</p>
+      </div>
+    </div>
+  
+    <div class="footer-bottom">
+      &copy; 2025 MozVendas - Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<script>
+const produtos = [
+  {
+    id: 1,
+    nome: "Vestido elegante",
+    preco: 1500,
+    descCurta: "Bom para tempo de sol",
+    img: "f/5 Vestido elegante/1.jpg",
+    imagens: ["f/5 Vestido elegante/1.jpg",
+    "f/5 Vestido elegante/2.jpg",
+    "f/5 Vestido elegante/3.jpg",
+    "f/5 Vestido elegante/4.jpg",
+    "f/5 Vestido elegante/5.jpg",
+    "f/5 Vestido elegante/6.jpg",
+],
+    desc: "Bolsa de couro sintético.",
+    categoria: "Moda Femenina",
+    subcategorias: ["Roupas"],
+    mais: true,
+    detalhes: {
+      Cor: "Preta",
+      Tamanho: "Médio",
+      Ocasião: "Casual"
+    }
+  },
+
+  {
+    id: 2,
+    nome: "Conjunto esportivo",
+    preco: 20000,
+    img: "f/1 Conjunto esportivo/1.jpg",
+    imagens: ["f/1 Conjunto esportivo/1.jpg",
+     "f/1 Conjunto esportivo/2.jpg",
+     "f/1 Conjunto esportivo/3.jpg",
+     "f/1 Conjunto esportivo/4.jpg",
+     ],
+    desc: "Vestido confortável.",
+    categoria: "Moda Femenina",
+    subcategorias: ["Calcados"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+
+  {
+    id: 2,
+    nome: "Macacão floral longo",
+    preco: 20000,
+    img: "f/2 Macacão floral longo/1.jpg",
+    imagens: ["f/2 Macacão floral longo/1.jpg",
+     "f/2 Macacão floral longo/2.jpg",
+     "f/2 Macacão floral longo/3.jpg",
+     "f/2 Macacão floral longo/4.jpg",
+     ],
+    desc: "Vestido confortável.",
+    categoria: "Moda Femenina",
+    subcategorias: ["Acessorios"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+
+  {
+    id: 2,
+    nome: " Camisetas listradas",
+    preco: 20000,
+    img: "f/3 Camisetas listradas/1.jpg",
+    imagens: ["f/dm (1).jpg",
+     "f/3 Camisetas listradas/2.jpg",
+     "f/3 Camisetas listradas/3.jpg",
+     "f/3 Camisetas listradas/4.jpg",
+    ],
+    desc: "Vestido confortável.",
+    categoria: "Moda Femenina",
+    subcategorias: ["Moda Praia"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+  {
+    id: 2,
+    nome: "Calça jeans flare com top justo",
+    preco: 20000,
+    img: "f/19 Calça jeans flare com top justo/1.jpg",
+    imagens: ["f/19 Calça jeans flare com top justo/1.jpg",
+     "f/19 Calça jeans flare com top justo/2.jpg",
+     "f/19 Calça jeans flare com top justo/3.jpg",
+     "f/19 Calça jeans flare com top justo/4.jpg",
+    ],
+    desc: "Vestido confortável.",
+    categoria: "Moda Femenina",
+    subcategorias: ["Moda Intima"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+  {
+    id: 2,
+    nome: "8 Calcoes da Nike",
+    preco: 20000,
+    img: "f/8 Calcoes da Nike/1.jpg",
+    imagens: ["f/8 Calcoes da Nike/1.jpg",
+     "f/8 Calcoes da Nike/2.jpg",
+     "f/8 Calcoes da Nike/3.jpg",
+     "f/8 Calcoes da Nike/4.jpg",
+     "f/8 Calcoes da Nike/5.jpg",
+     "f/8 Calcoes da Nike/6.jpg",
+     "f/8 Calcoes da Nike/7.jpg",
+      "f/8 Calcoes da Nike/8.jpg",
+     "f/8 Calcoes da Nike/9.jpg",
+     "f/8 Calcoes da Nike/10.jpg",
+    ],
+    desc: "Vestido confortável.",
+    categoria: "Moda Femenina",
+    subcategorias: ["Moda esportiva"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+
+  {
+    id: 1,
+    nome: "Calsas jeans",
+    preco: 1500,
+    descCurta: "Bom para tempo de sol",
+    img: "f/5 Vestido elegante/1.jpg",
+    imagens: ["f/5 Vestido elegante/1.jpg",
+    "f/5 Vestido elegante/2.jpg",
+    "f/5 Vestido elegante/3.jpg",
+    "f/5 Vestido elegante/4.jpg",
+    "f/5 Vestido elegante/5.jpg",
+    "f/5 Vestido elegante/6.jpg",
+],
+    desc: "Bolsa de couro sintético.",
+    categoria: "Moda Masculina",
+    subcategorias: ["Roupas"],
+    mais: true,
+    detalhes: {
+      Cor: "Preta",
+      Tamanho: "Médio",
+      Ocasião: "Casual"
+    }
+  },
+
+  {
+    id: 2,
+    nome: "Tenis Nike",
+    preco: 20000,
+    img: "f/1 Conjunto esportivo/1.jpg",
+    imagens: ["f/1 Conjunto esportivo/1.jpg",
+     "f/1 Conjunto esportivo/2.jpg",
+     "f/1 Conjunto esportivo/3.jpg",
+     "f/1 Conjunto esportivo/4.jpg",
+     ],
+    desc: "Vestido confortável.",
+    categoria: "Moda Masculina",
+    subcategorias: ["Calcados"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+
+  {
+    id: 2,
+    nome: "Relogio",
+    preco: 20000,
+    img: "f/2 Macacão floral longo/1.jpg",
+    imagens: ["f/2 Macacão floral longo/1.jpg",
+     "f/2 Macacão floral longo/2.jpg",
+     "f/2 Macacão floral longo/3.jpg",
+     "f/2 Macacão floral longo/4.jpg",
+     ],
+    desc: "Vestido confortável.",
+    categoria: "Moda Masculina",
+    subcategorias: ["Acessorios"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+
+  {
+    id: 2,
+    nome: " Camisetas listradas",
+    preco: 20000,
+    img: "f/3 Camisetas listradas/1.jpg",
+    imagens: ["f/dm (1).jpg",
+     "f/3 Camisetas listradas/2.jpg",
+     "f/3 Camisetas listradas/3.jpg",
+     "f/3 Camisetas listradas/4.jpg",
+    ],
+    desc: "Vestido confortável.",
+    categoria: "Moda Masculina",
+    subcategorias: ["Moda Praia"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+  {
+    id: 2,
+    nome: "Boxas",
+    preco: 20000,
+    img: "f/19 Calça jeans flare com top justo/1.jpg",
+    imagens: ["f/19 Calça jeans flare com top justo/1.jpg",
+     "f/19 Calça jeans flare com top justo/2.jpg",
+     "f/19 Calça jeans flare com top justo/3.jpg",
+     "f/19 Calça jeans flare com top justo/4.jpg",
+    ],
+    desc: "Vestido confortável.",
+    categoria: "Moda Masculina",
+    subcategorias: ["Moda Intima"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+  {
+    id: 2,
+    nome: "8 Calcoes da Nike",
+    preco: 20000,
+    img: "f/8 Calcoes da Nike/1.jpg",
+    imagens: ["f/8 Calcoes da Nike/1.jpg",
+     "f/8 Calcoes da Nike/2.jpg",
+     "f/8 Calcoes da Nike/3.jpg",
+     "f/8 Calcoes da Nike/4.jpg",
+     "f/8 Calcoes da Nike/5.jpg",
+     "f/8 Calcoes da Nike/6.jpg",
+     "f/8 Calcoes da Nike/7.jpg",
+      "f/8 Calcoes da Nike/8.jpg",
+     "f/8 Calcoes da Nike/9.jpg",
+     "f/8 Calcoes da Nike/10.jpg",
+    ],
+    desc: "Vestido confortável.",
+    categoria: "Moda Masculina",
+    subcategorias: ["Moda esportiva"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+
+
+  {
+    id: 1,
+    nome: "Iphone 17",
+    preco: 1500,
+    descCurta: "Bom para tempo de sol",
+    img: "f/5 Vestido elegante/1.jpg",
+    imagens: ["f/5 Vestido elegante/1.jpg",
+    "f/5 Vestido elegante/2.jpg",
+    "f/5 Vestido elegante/3.jpg",
+    "f/5 Vestido elegante/4.jpg",
+    "f/5 Vestido elegante/5.jpg",
+    "f/5 Vestido elegante/6.jpg",
+],
+    desc: "Bolsa de couro sintético.",
+    categoria: "Aparelhos",
+    subcategorias: ["Telemoveis/smartfones"],
+    mais: true,
+    detalhes: {
+      Cor: "Preta",
+      Tamanho: "Médio",
+      Ocasião: "Casual"
+    }
+  },
+
+  {
+    id: 2,
+    nome: "Tablet Huawei",
+    preco: 20000,
+    img: "f/1 Conjunto esportivo/1.jpg",
+    imagens: ["f/1 Conjunto esportivo/1.jpg",
+     "f/1 Conjunto esportivo/2.jpg",
+     "f/1 Conjunto esportivo/3.jpg",
+     "f/1 Conjunto esportivo/4.jpg",
+     ],
+    desc: "Vestido confortável.",
+    categoria: "Aparelhos",
+    subcategorias: ["Tablets"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+
+  {
+    id: 2,
+    nome: "HP LENOVO",
+    preco: 20000,
+    img: "f/2 Macacão floral longo/1.jpg",
+    imagens: ["f/2 Macacão floral longo/1.jpg",
+     "f/2 Macacão floral longo/2.jpg",
+     "f/2 Macacão floral longo/3.jpg",
+     "f/2 Macacão floral longo/4.jpg",
+     ],
+    desc: "Vestido confortável.",
+    categoria: "Aparelhos",
+    subcategorias: ["Computadores e Laptops"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+
+  {
+    id: 2,
+    nome: "Smartwatch",
+    preco: 20000,
+    img: "f/3 Camisetas listradas/1.jpg",
+    imagens: ["f/dm (1).jpg",
+     "f/3 Camisetas listradas/2.jpg",
+     "f/3 Camisetas listradas/3.jpg",
+     "f/3 Camisetas listradas/4.jpg",
+    ],
+    desc: "Vestido confortável.",
+    categoria: "Aparelhos",
+    subcategorias: ["Relogios inteligentes"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+  {
+    id: 2,
+    nome: "Fones bluetho",
+    preco: 20000,
+    img: "f/19 Calça jeans flare com top justo/1.jpg",
+    imagens: ["f/19 Calça jeans flare com top justo/1.jpg",
+     "f/19 Calça jeans flare com top justo/2.jpg",
+     "f/19 Calça jeans flare com top justo/3.jpg",
+     "f/19 Calça jeans flare com top justo/4.jpg",
+    ],
+    desc: "Vestido confortável.",
+    categoria: "Aparelhos",
+    subcategorias: ["Fones/Auriculares"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+  {
+    id: 2,
+    nome: "Carregador de Iphone",
+    preco: 20000,
+    img: "f/8 Calcoes da Nike/1.jpg",
+    imagens: ["f/8 Calcoes da Nike/1.jpg",
+     "f/8 Calcoes da Nike/2.jpg",
+     "f/8 Calcoes da Nike/3.jpg",
+     "f/8 Calcoes da Nike/4.jpg",
+     "f/8 Calcoes da Nike/5.jpg",
+     "f/8 Calcoes da Nike/6.jpg",
+     "f/8 Calcoes da Nike/7.jpg",
+      "f/8 Calcoes da Nike/8.jpg",
+     "f/8 Calcoes da Nike/9.jpg",
+     "f/8 Calcoes da Nike/10.jpg",
+    ],
+    desc: "Vestido confortável.",
+    categoria: "Aparelhos",
+    subcategorias: ["Carregadores e Cabos"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+
+
+  {
+    id: 2,
+    nome: "Caixa de som Blueth",
+    preco: 20000,
+    img: "f/19 Calça jeans flare com top justo/1.jpg",
+    imagens: ["f/19 Calça jeans flare com top justo/1.jpg",
+     "f/19 Calça jeans flare com top justo/2.jpg",
+     "f/19 Calça jeans flare com top justo/3.jpg",
+     "f/19 Calça jeans flare com top justo/4.jpg",
+    ],
+    desc: "Vestido confortável.",
+    categoria: "Aparelhos",
+    subcategorias: ["Caixas de Som/Blueth"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+  {
+    id: 2,
+    nome: "Smart TV 56 polegads",
+    preco: 20000,
+    img: "f/8 Calcoes da Nike/1.jpg",
+    imagens: ["f/8 Calcoes da Nike/1.jpg",
+     "f/8 Calcoes da Nike/2.jpg",
+     "f/8 Calcoes da Nike/3.jpg",
+     "f/8 Calcoes da Nike/4.jpg",
+     "f/8 Calcoes da Nike/5.jpg",
+     "f/8 Calcoes da Nike/6.jpg",
+     "f/8 Calcoes da Nike/7.jpg",
+      "f/8 Calcoes da Nike/8.jpg",
+     "f/8 Calcoes da Nike/9.jpg",
+     "f/8 Calcoes da Nike/10.jpg",
+    ],
+    desc: "Vestido confortável.",
+    categoria: "Aparelhos",
+    subcategorias: ["TVs"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+
+  {
+    id: 2,
+    nome: "8 Cabos",
+    preco: 20000,
+    img: "f/8 Calcoes da Nike/1.jpg",
+    imagens: ["f/8 Calcoes da Nike/1.jpg",
+     "f/8 Calcoes da Nike/2.jpg",
+     "f/8 Calcoes da Nike/3.jpg",
+     "f/8 Calcoes da Nike/4.jpg",
+     "f/8 Calcoes da Nike/5.jpg",
+     "f/8 Calcoes da Nike/6.jpg",
+     "f/8 Calcoes da Nike/7.jpg",
+      "f/8 Calcoes da Nike/8.jpg",
+     "f/8 Calcoes da Nike/9.jpg",
+     "f/8 Calcoes da Nike/10.jpg",
+    ],
+    desc: "Vestido confortável.",
+    categoria: "Aparelhos",
+    subcategorias: ["Outros acessorios elecrtonicos"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+
+  {
+    id: 2,
+    nome: "Americo",
+    preco: "Negociar",
+    img: "f/8 Calcoes da Nike/1.jpg",
+    imagens: ["f/8 Calcoes da Nike/1.jpg",
+     "f/8 Calcoes da Nike/2.jpg",
+     "f/8 Calcoes da Nike/3.jpg",
+     "f/8 Calcoes da Nike/4.jpg",
+     "f/8 Calcoes da Nike/5.jpg",
+     "f/8 Calcoes da Nike/6.jpg",
+     "f/8 Calcoes da Nike/7.jpg",
+      "f/8 Calcoes da Nike/8.jpg",
+     "f/8 Calcoes da Nike/9.jpg",
+     "f/8 Calcoes da Nike/10.jpg",
+    ],
+    desc: "Vestido confortável.",
+    categoria: "Fotografos",
+    subcategorias: ["Cidade-NPL"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+
+  {
+    id: 2,
+    nome: "Ezequiel",
+    preco: "Negociar",
+    img: "f/8 Calcoes da Nike/1.jpg",
+    imagens: ["f/8 Calcoes da Nike/1.jpg",
+     "f/8 Calcoes da Nike/2.jpg",
+     "f/8 Calcoes da Nike/3.jpg",
+     "f/8 Calcoes da Nike/4.jpg",
+     "f/8 Calcoes da Nike/5.jpg",
+     "f/8 Calcoes da Nike/6.jpg",
+     "f/8 Calcoes da Nike/7.jpg",
+      "f/8 Calcoes da Nike/8.jpg",
+     "f/8 Calcoes da Nike/9.jpg",
+     "f/8 Calcoes da Nike/10.jpg",
+    ],
+    desc: "Vestido confortável.",
+    categoria: "Fotografos",
+    subcategorias: ["Monapo-vila"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+  
+  {
+    id: 2,
+    nome: "Gil",
+    preco: "Negociar",
+    img: "f/8 Calcoes da Nike/1.jpg",
+    imagens: ["f/8 Calcoes da Nike/1.jpg",
+     "f/8 Calcoes da Nike/2.jpg",
+     "f/8 Calcoes da Nike/3.jpg",
+     "f/8 Calcoes da Nike/4.jpg",
+     "f/8 Calcoes da Nike/5.jpg",
+     "f/8 Calcoes da Nike/6.jpg",
+     "f/8 Calcoes da Nike/7.jpg",
+      "f/8 Calcoes da Nike/8.jpg",
+     "f/8 Calcoes da Nike/9.jpg",
+     "f/8 Calcoes da Nike/10.jpg",
+    ],
+    desc: "Eventos,seccoes e mais.",
+    categoria: "Fotografos",
+    subcategorias: ["Nacala-Porto"],
+    mais: false, 
+    detalhes: {
+      Cor: "Branco",
+      Tamanho: "42",
+      Ocasião: "Festas"
+    }
+  },
+
+
+
+
+  ];
+
+let carrinho = [];
+
+const menuUl = document.getElementById("menu-categorias-ul");
+// ==== Adiciona a categoria "Todos" ====
+const liTodos = document.createElement("li");
+const aTodos = document.createElement("a");
+aTodos.href = "#";
+aTodos.textContent = "Todos";
+aTodos.onclick = e => {
+  e.preventDefault();
+  resultados.style.display = "flex";
+  resultados.innerHTML = "";
+  produtos.forEach(p => resultados.appendChild(criarCard(p)));
+};
+liTodos.appendChild(aTodos);
+menuUl.insertBefore(liTodos, menuUl.firstChild); // Coloca "Todos" como primeira opção
+
+const todosContainer = document.getElementById("todos-produtos");
+const resultados = document.createElement("div"); 
+resultados.id="resultados"; 
+resultados.style.display="none"; 
+resultados.style.flexWrap="wrap"; 
+resultados.style.gap="15px"; 
+resultados.style.margin="10px 5%"; 
+document.body.insertBefore(resultados,todosContainer);
+
+function criarCard(p){
+  const div = document.createElement("div");
+  div.className = "produto";
+
+  // Preço
+  let precoText = p.preco
+    ? (typeof p.preco === 'number' ? p.preco + " MT" : p.preco)
+    : "Negociar";
+
+  // Conteúdo do card com nome, descrição curta e preço
+  div.innerHTML = `
+    <img src="${p.img}" alt="${p.nome}">
+    <p class="nome-produto">${p.nome}</p>
+    <p class="descricao-produto">${p.descCurta || ''}</p>
+    <p class="preco">${precoText}</p>
+  `;
+
+  // Ao clicar abre o modal
+  div.onclick = () => abrirModal(p);
+
+  return div;
+}
+function preencher(track,lista){ track.innerHTML=""; lista.forEach(p=>track.appendChild(criarCard(p))); }
+
+preencher(
+  document.getElementById("novidades"),
+  produtos.filter(p => p.novidade)
+);
+
+preencher(
+  document.getElementById("mais"),
+  produtos.filter(p => p.mais)
+);
+preencher(todosContainer,produtos);
+
+const modal = document.getElementById("modal");
+const modalImg = document.getElementById("modal-img");
+const thumbnails = document.getElementById("thumbnails");
+const descricaoDiv = document.getElementById("descricao");
+const modalWhats = document.getElementById("modal-whats");
+const addCarrinhoBtn = document.getElementById("add-carrinho");
+let produtoAtual = null;
+
+function abrirModal(p){
+  produtoAtual=p;
+  modal.style.display="flex";
+  modalImg.src=p.imagens[0];
+ // Gerar detalhes dinâmicos automaticamente
+let detalhesHTML = "";
+if (p.detalhes) {
+  detalhesHTML += "<h3>Detalhes:</h3><ul>";
+  for (const chave in p.detalhes) {
+    detalhesHTML += `<li><strong>${chave}:</strong> ${p.detalhes[chave]}</li>`;
+  }
+  detalhesHTML += "</ul>";
+}
+
+// Exibir descrição + detalhes no modal
+descricaoDiv.innerHTML = `
+  <p>${p.desc}</p>
+  ${detalhesHTML}
+`;
+let precoWhats = p.preco 
+                 ? (typeof p.preco === 'number' ? p.preco + " MT" : p.preco) 
+                 : "Negociar";
+
+modalWhats.href = `https://wa.me/258865992436?text=${encodeURIComponent(
+  "Olá, quero este produto: " + p.nome + " - " + precoWhats
+)}`;
+  thumbnails.innerHTML="";
+  p.imagens.forEach((src,i)=>{
+    const t=document.createElement("img");
+    t.src=src;
+    if(i===0) t.classList.add("active");
+    t.onclick=()=>{modalImg.src=src; thumbnails.querySelectorAll("img").forEach(im=>im.classList.remove("active")); t.classList.add("active");};
+    thumbnails.appendChild(t);
+  });
+}
+document.querySelector(".close-btn").onclick=()=>modal.style.display="none";
+window.onclick=e=>{if(e.target===modal) modal.style.display="none";};
+
+// Zoom suave ao clicar na imagem
+modalImg.onclick = () => { modalImg.classList.toggle('zoomed'); };
+
+addCarrinhoBtn.onclick=()=>{
+  const item = carrinho.find(c=>c.id===produtoAtual.id);
+  if(item) item.qtd++; else carrinho.push({id:produtoAtual.id,nome:produtoAtual.nome,preco:produtoAtual.preco,qtd:1});
+  atualizarCarrinho();
+};
+
+function atualizarIconeCarrinho() {
+  const contador = document.getElementById("contador-carrinho");
+  const totalItens = carrinho.reduce((acc, item) => acc + item.qtd, 0);
+  contador.textContent = totalItens;
+}
+
+function atualizarCarrinho(){
+  const container = document.getElementById("itens-carrinho");
+  container.innerHTML="";
+  let total = 0;
+  carrinho.forEach((item,i)=>{
+    const div = document.createElement("div"); 
+div.className = "item-carrinho";
+
+let itemPreco = typeof item.preco === "number" ? item.preco*item.qtd : item.preco;
+if(typeof item.preco === "number") total += item.preco*item.qtd;
+
+div.innerHTML = `
+  ${item.nome} (${item.qtd}) ${itemPreco}${typeof item.preco === "number" ? " MT" : ""} 
+  <button onclick="remover(${i})">✖</button>
+`;
+
+container.appendChild(div);
+  });
+  document.getElementById("total").textContent = `Total: ${total} MT`;
+  atualizarIconeCarrinho(); // atualiza o contador do carrinho
+}
+
+// Remover item do carrinho
+window.remover = i => { 
+  carrinho.splice(i,1); 
+  atualizarCarrinho(); 
+};
+
+// Abrir/Fechar carrinho
+const carrinhoBtn = document.getElementById("carrinho-btn");
+const carrinhoDiv = document.getElementById("carrinho");
+carrinhoBtn.onclick = () => { 
+  carrinhoDiv.style.display = carrinhoDiv.style.display === "block" ? "none" : "block"; 
+};
+
+// Finalizar compra via WhatsApp
+document.getElementById("finalizar").onclick = () => {
+  if(carrinho.length === 0){ alert("Carrinho vazio!"); return; }
+  let mensagem = "Olá, quero comprar:\n";
+  carrinho.forEach(item => { mensagem += `- ${item.nome} x${item.qtd} = ${item.preco*item.qtd} MT\n`; });
+  let totalCarrinho = carrinho.reduce((acc, item) => typeof item.preco === "number" ? acc + item.preco*item.qtd : acc, 0);
+mensagem += `Total: ${totalCarrinho} MT`;
+  window.open("https://wa.me/258865992436?text="+encodeURIComponent(mensagem), "_blank");
+};
+
+// Carrossel
+function autoScrollCarousel(id, distance = 160, interval = 3000) {
+  const track = document.getElementById(id);
+  setInterval(() => {
+    if(track.scrollLeft + track.clientWidth >= track.scrollWidth){
+      // Se chegou no final, volta para o começo
+      track.scrollTo({left:0, behavior:"smooth"});
+    } else {
+      track.scrollBy({left: distance, behavior:"smooth"});
+    }
+  }, interval);
+}
+
+// Ativar rolagem automática
+autoScrollCarousel('novidades', 160, 3000); // 3s por movimento
+autoScrollCarousel('mais', 160, 3000);
+
+// === Menu Categorias (substitua o bloco antigo por este) ===
+const categoriasSet = [...new Set(produtos.map(p => p.categoria))];
+
+categoriasSet.forEach(cat => {
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+  a.href = "#";
+  a.textContent = cat;
+
+  // montar subcategorias
+  const subDiv = document.createElement('div');
+  subDiv.className = 'subcategorias';
+  const subsSet = new Set();
+  produtos.forEach(p => {
+    if (p.categoria === cat) (p.subcategorias || []).forEach(s => subsSet.add(s));
+  });
+
+  subsSet.forEach(sub => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = sub;
+
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      // mostrar resultados filtrados
+      resultados.style.display = 'flex';
+      resultados.innerHTML = '';
+      produtos
+        .filter(p => p.categoria === cat && (p.subcategorias || []).includes(sub))
+        .forEach(p => resultados.appendChild(criarCard(p)));
+
+      // fechar menu mobile
+      menuUl.classList.remove('open');
+      const mb = document.getElementById('menu-btn');
+      if (mb) mb.textContent = '☰';
+
+      // fechar qualquer submenu aberto
+      document.querySelectorAll('#menu-categorias-ul li.open').forEach(x => x.classList.remove('open'));
+    });
+
+    subDiv.appendChild(btn);
+  });
+
+  // clique na categoria
+  a.addEventListener('click', e => {
+    // se for mobile e a categoria tem subcategorias, apenas abre/fecha o submenu
+    if (window.innerWidth <= 768 && subDiv.children.length > 0) {
+      e.preventDefault();
+      li.classList.toggle('open'); // CSS usa li.open > .subcategorias
+      return;
+    }
+
+    // caso contrário (desktop ou sem subcategorias) filtra produtos e fecha o menu
+    e.preventDefault();
+    resultados.style.display = 'flex';
+    resultados.innerHTML = '';
+    produtos.filter(p => p.categoria === cat).forEach(p => resultados.appendChild(criarCard(p)));
+
+    menuUl.classList.remove('open');
+    const mb = document.getElementById('menu-btn');
+    if (mb) mb.textContent = '☰';
+    document.querySelectorAll('#menu-categorias-ul li.open').forEach(x => x.classList.remove('open'));
+  });
+
+  li.appendChild(a);
+  if (subDiv.children.length > 0) li.appendChild(subDiv);
+  menuUl.appendChild(li);
+});
+// Menu responsivo
+const menuBtn = document.getElementById("menu-btn");
+const menuul = document.getElementById("menu-categorias-ul");
+let categoriaAtiva = null; // armazena qual categoria está aberta
+
+// Abre ou fecha o menu principal
+menuBtn.onclick = () => {
+  menuUl.classList.toggle("open");
+  menuBtn.textContent = menuUl.classList.contains("open") ? "✖" : "☰";
+};
+
+// Lida com clique em categoria ou subcategoria
+menuUl.addEventListener("click", (e) => {
+  if (window.innerWidth > 768) return; // apenas no celular
+
+  const li = e.target.closest("li");
+  if (!li) return;
+
+  const sub = li.querySelector(".subcategorias");
+  const categoria = e.target.textContent;
+
+  // Clicou em uma categoria principal
+  if (e.target.tagName === "A" && sub) {
+    e.preventDefault();
+
+    if (categoriaAtiva === categoria) {
+      // mesma categoria clicada → mostrar todos os produtos e fechar menu
+      resultados.style.display = "flex";
+      resultados.innerHTML = "";
+      produtos.filter(p => p.categoria === categoria)
+              .forEach(p => resultados.appendChild(criarCard(p)));
+      
+      menuUl.classList.remove("open");
+      menuBtn.textContent = "☰";
+      categoriaAtiva = null; // reseta categoria ativa
+    } else {
+      // nova categoria clicada → mostra subcategorias
+      li.classList.add("open");
+      categoriaAtiva = categoria;
+    }
+
+    // fecha outras categorias abertas
+    Array.from(menuUl.querySelectorAll("li")).forEach(otherLi => {
+      if (otherLi !== li) otherLi.classList.remove("open");
+    });
+  }
+
+  // Clicou em uma subcategoria
+  if (e.target.closest(".subcategorias button")) {
+    const subCategoria = e.target.textContent;
+
+    // mostrar produtos filtrados
+    resultados.style.display = "flex";
+    resultados.innerHTML = "";
+    produtos.filter(p => p.categoria === categoriaAtiva && (p.subcategorias || []).includes(subCategoria))
+            .forEach(p => resultados.appendChild(criarCard(p)));
+
+    // fecha menu
+    menuUl.classList.remove("open");
+    menuBtn.textContent = "☰";
+    categoriaAtiva = null; // reset
+  }
+});
+// Fechar automaticamente ao clicar numa subcategoria
+menuUl.addEventListener("click", (e) => {
+  if (window.innerWidth <= 768 && e.target.closest(".subcategorias button")) {
+    menuUl.classList.remove("open");
+    menuBtn.textContent = "☰";
+  }
+});
+
+
+// Pesquisa
+document.getElementById("pesquisa").addEventListener("input", e => {
+  const val = e.target.value.toLowerCase();
+  resultados.style.display = val ? "flex" : "none";
+  resultados.innerHTML = "";
+  produtos.filter(p =>
+    p.nome.toLowerCase().includes(val) ||
+    (p.subcategorias||[]).some(s=>s.toLowerCase().includes(val)) ||
+    p.categoria.toLowerCase().includes(val)
+  ).forEach(p => resultados.appendChild(criarCard(p)));
+});
+
+const bannerImg = document.getElementById("banner-img");
+const bannertext = document.getElementById("banner-text");
+
+const banners = [
+  {img:"Bannrs/bann3.png", texto:"tttt"},
+  {img:"Bannrs/bann4.png", texto:"A"},
+  {img:"Bannrs/bann5.png", texto:"B"},
+  {img:"Bannrs/bann6.png", texto:""},
+  {img:"Bannrs/bann7.png", texto:"C"},
+  {img:"Bannrs/Logo MozVendas.png", texto:""},
+  {img:"Bannrs/Banner1.png", texto:""},
+
+];
+
+
+const fade = document.getElementById("banner-fade");
+const bannerText = document.getElementById("banner-text");
+const banner = document.getElementById("banner");
+let index = 0;
+let intervalo;
+
+// Inicializa primeira imagem
+fade.style.backgroundImage = `url(${banners[0].img})`;
+bannerText.textContent = banners[0].texto;
+
+function trocarBanner() {
+  // fade out + reset zoom
+  fade.style.opacity = 0;
+  fade.style.transform = "scale(1)"; 
+  bannerText.style.opacity = 0;
+
+  setTimeout(() => {
+    index = (index + 1) % banners.length;
+    fade.style.backgroundImage = `url(${banners[index].img})`;
+    bannerText.textContent = banners[index].texto;
+
+    // fade in + zoom lento
+    fade.style.opacity = 1;
+    fade.style.transform = "scale(1.)";
+    bannerText.style.opacity = 1;
+  }, 800); // tempo do fade out
+}
+
+// Controle de pausa no mouse e toque
+function iniciarBanner() { intervalo = setInterval(trocarBanner, 5000); }
+function pausarBanner() { clearInterval(intervalo); }
+
+banner.addEventListener("mouseenter", pausarBanner);
+banner.addEventListener("mouseleave", iniciarBanner);
+banner.addEventListener("touchstart", pausarBanner);
+banner.addEventListener("touchend", iniciarBanner);
+
+iniciarBanner();
+// === CONTROLE DE NAVEGAÇÃO SUAVE ===
+
+// Controle se a página já recarregou
+let jaRecarregou = sessionStorage.getItem("jaRecarregou") === "true";
+
+// === FUNÇÕES DE CARRINHO ===
+function salvarCarrinho(itens) {
+  localStorage.setItem("carrinhoItens", JSON.stringify(itens || []));
+}
+
+function pegarCarrinho() {
+  const carrinho = localStorage.getItem("carrinhoItens");
+  return carrinho ? JSON.parse(carrinho) : [];
+}
+
+function restaurarCarrinhoNaTela(itens) {
+  const carrinhoLista = document.getElementById("carrinho-lista");
+  if (!carrinhoLista) return;
+  carrinhoLista.innerHTML = "";
+  itens.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = item.nome + " - " + item.quantidade;
+    carrinhoLista.appendChild(li);
+  });
+}
+
+// === INICIALIZAÇÃO ===
+window.addEventListener("DOMContentLoaded", () => {
+  // Empurra estado inicial no histórico
+  history.replaceState({ pagina: "inicial" }, "", location.href);
+
+  // Restaura carrinho
+  const itens = pegarCarrinho();
+  if (itens.length > 0) restaurarCarrinhoNaTela(itens);
+
+  // Captura cliques em links (exceto WhatsApp)
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a");
+    if (link && !link.href.includes("wa.me")) {
+      e.preventDefault();
+      navegarSuave(link.href);
+    }
+  });
+
+  // Botão voltar do navegador
+  window.addEventListener("popstate", (e) => {
+    navegarOuVoltar();
+  });
+});
+
+// === NAVEGAÇÃO SUAVE PARA LINKS ===
+function navegarSuave(url) {
+  if (!jaRecarregou) {
+    // Primeira vez: recarrega a página sem perder o carrinho
+    jaRecarregou = true;
+    sessionStorage.setItem("jaRecarregou", "true");
+    // Mantém histórico, mas recarrega de forma suave
+    setTimeout(() => location.reload(), 50);
+  } else {
+    // Segunda vez: vai para link clicado de forma suave
+    history.pushState({ pagina: "link" }, "", url);
+    carregarConteudo(url);
+  }
+}
+
+// === CARREGA CONTEÚDO DE FORMA SUAVE ===
+function carregarConteudo(url) {
+  // Aqui você pode adicionar AJAX/fetch se quiser carregar só parte da página
+  // Por enquanto, apenas navegação normal sem piscar
+  window.location.href = url;
+}
+
+// === CONTROLE DO BOTÃO VOLTAR ===
+function navegarOuVoltar() {
+  if (!jaRecarregou) {
+    // Primeira vez: recarrega página
+    jaRecarregou = true;
+    sessionStorage.setItem("jaRecarregou", "true");
+    location.reload();
+  } else {
+    // Segunda vez: volta para a tela inicial
+    voltarParaPrincipal();
+  }
+}
+
+// === VOLTAR PARA TELA PRINCIPAL SUAVE ===
+function voltarParaPrincipal() {
+  // Fecha modal e carrinho
+  const modal = document.getElementById("modal");
+  if (modal) modal.classList.add("hidden");
+
+  const carrinho = document.getElementById("carrinho");
+  if (carrinho) carrinho.classList.add("hidden");
+
+  // Mostra seções principais
+  const secoes = ["banner", "novidades", "mais", "todos-produtos"];
+  secoes.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove("hidden", "show-block", "show-grid");
+    el.classList.add(id === "banner" ? "show-block" : "show-grid");
+  });
+
+  // Restaura carrinho na tela
+  const itens = pegarCarrinho();
+  if (itens.length > 0) restaurarCarrinhoNaTela(itens);
+
+  // Scroll suave para o topo
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
+
+
